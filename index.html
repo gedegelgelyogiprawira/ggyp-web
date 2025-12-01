@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profil Profesional - John Doe</title>
+    <meta
+      name="description"
+      content="Kartu kontak profesional online dengan portofolio dan informasi kontak"
+    />
+
+    <!-- Preconnect untuk performa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Critical CSS (Inline) -->
+    <style>
+      :root {
+        --primary-color: #2563eb;
+        --primary-dark: #1d4ed8;
+        --text-primary: #1f2937;
+        --text-secondary: #6b7280;
+        --bg-light: #f9fafb;
+        --bg-white: #ffffff;
+        --border-color: #e5e7eb;
+        --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+          0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --radius: 0.5rem;
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        color: var(--text-primary);
+        background-color: var(--bg-white);
+        overflow-x: hidden;
+      }
+
+      /* Header & Navigation */
+      .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-white);
+        box-shadow: var(--shadow);
+        z-index: 1000;
+        transition: var(--transition);
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 70px;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      .nav-menu {
+        display: flex;
+        list-style: none;
+        gap: 2rem;
+      }
+
+      .nav-link {
+        text-decoration: none;
+        color: var(--text-primary);
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-link:hover {
+        color: var(--primary-color);
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--primary-color);
+        transition: var(--transition);
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        background: none;
+        border: none;
+        width: 30px;
+        height: 24px;
+        justify-content: space-between;
+      }
+
+      .hamburger span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: var(--text-primary);
+        border-radius: 10px;
+        transition: var(--transition);
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          var(--bg-light) 0%,
+          var(--bg-white) 100%
+        );
+        padding: 100px 0 50px;
+      }
+
+      .hero-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .hero-text h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 1rem;
+      }
+
+      .hero-text p {
+        font-size: 1.25rem;
+        color: var(--text-secondary);
+        margin-bottom: 2rem;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        background-color: var(--primary-color);
+        color: white;
+        text-decoration: none;
+        border-radius: var(--radius);
+        font-weight: 500;
+        transition: var(--transition);
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+        margin-left: 1rem;
+      }
+
+      .btn-outline:hover {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .hero-image {
+        text-align: center;
+      }
+
+      .profile-img {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        border-radius: 50%;
+        box-shadow: var(--shadow-lg);
+      }
+
+      /* Main Content Sections */
+      section {
+        padding: 6rem 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        margin-bottom: 3rem;
+        color: var(--text-primary);
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+        width: 100%;
+      }
+
+      /* About Section */
+      .about-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .about-text p {
+        margin-bottom: 1.5rem;
+        color: var(--text-secondary);
+      }
+
+      .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .skill-tag {
+        background-color: var(--bg-light);
+        padding: 0.5rem 1rem;
+        border-radius: 2rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-primary);
+      }
+
+      /* Experience & Education */
+      .timeline {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .timeline-item {
+        position: relative;
+        padding: 2rem 0;
+        border-left: 2px solid var(--border-color);
+        margin-left: 1.5rem;
+      }
+
+      .timeline-item:last-child {
+        border-left: 2px solid transparent;
+      }
+
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -11px;
+        top: 2rem;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: var(--primary-color);
+      }
+
+      .timeline-content {
+        background-color: var(--bg-light);
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .timeline-date {
+        color: var(--primary-color);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .timeline-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Projects Section */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .project-card {
+        background-color: var(--bg-white);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .project-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .project-content {
+        padding: 1.5rem;
+      }
+
+      .project-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .project-description {
+        color: var(--text-secondary);
+        margin-bottom: 1rem;
+      }
+
+      .project-links {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .project-link {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 0.875rem;
+        transition: var(--transition);
+      }
+
+      .project-link:hover {
+        text-decoration: underline;
+      }
+
+      .github-section {
+        text-align: center;
+        margin-top: 2rem;
+      }
+
+      /* Contact Section */
+      .contact-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .contact-icon {
+        width: 50px;
+        height: 50px;
+        background-color: var(--bg-light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-color);
+      }
+
+      .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .form-label {
+        font-weight: 500;
+      }
+
+      .form-input,
+      .form-textarea {
+        padding: 0.75rem;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius);
+        font-family: inherit;
+        transition: var(--transition);
+      }
+
+      .form-input:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      .form-textarea {
+        min-height: 150px;
+        resize: vertical;
+      }
+
+      /* Footer */
+      .footer {
+        background-color: var(--text-primary);
+        color: white;
+        padding: 3rem 0 1rem;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 3rem;
+        margin-bottom: 2rem;
+      }
+
+      .footer-info h3 {
+        color: white;
+        margin-bottom: 1rem;
+      }
+
+      .footer-info p {
+        color: #9ca3af;
+        margin-bottom: 1rem;
+      }
+
+      .footer-links h4 {
+        color: white;
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .footer-links ul {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.5rem;
+      }
+
+      .footer-links a {
+        color: #9ca3af;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: var(--primary-color);
+      }
+
+      .social-links {
+        display: flex;
+        gap: 1.5rem;
+        margin: 2rem 0;
+      }
+
+      .social-link {
+        color: white;
+        text-decoration: none;
+        transition: var(--transition);
+      }
+
+      .social-link:hover {
+        color: var(--primary-color);
+      }
+
+      .copyright {
+        color: #9ca3af;
+        font-size: 0.875rem;
+        text-align: center;
+        padding-top: 2rem;
+        border-top: 1px solid #374151;
+      }
+
+      /* Debug Panel */
+      .debug-panel {
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: 300px;
+        background-color: #1f2937;
+        color: white;
+        border-top-left-radius: var(--radius);
+        box-shadow: var(--shadow-lg);
+        z-index: 1001;
+        max-height: 300px;
+        overflow-y: auto;
+        font-family: monospace;
+        font-size: 0.75rem;
+        display: none; /* Default hidden */
+      }
+
+      .debug-header {
+        padding: 0.75rem;
+        background-color: #111827;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .debug-title {
+        font-weight: 600;
+      }
+
+      .debug-close {
+        background: none;
+        border: none;
+        color: white;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .debug-content {
+        padding: 0.75rem;
+      }
+
+      .debug-log {
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #374151;
+      }
+
+      .debug-log.info {
+        color: #60a5fa;
+      }
+
+      .debug-log.warn {
+        color: #fbbf24;
+      }
+
+      .debug-log.error {
+        color: #f87171;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .hero-content {
+          gap: 2rem;
+        }
+
+        .about-content,
+        .contact-content {
+          gap: 2rem;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 2rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: flex;
+        }
+
+        .nav-menu {
+          position: fixed;
+          top: 70px;
+          left: -100%;
+          width: 100%;
+          height: calc(100vh - 70px);
+          background-color: var(--bg-white);
+          flex-direction: column;
+          justify-content: flex-start;
+          align-items: center;
+          padding-top: 3rem;
+          transition: var(--transition);
+          box-shadow: var(--shadow);
+        }
+
+        .nav-menu.active {
+          left: 0;
+        }
+
+        .hero-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 2rem;
+        }
+
+        .about-content,
+        .contact-content {
+          grid-template-columns: 1fr;
+        }
+
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          text-align: center;
+        }
+
+        .hero-buttons {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+          align-items: center;
+        }
+
+        .btn-outline {
+          margin-left: 0;
+        }
+
+        section {
+          padding: 4rem 0;
+          min-height: auto;
+        }
+
+        .debug-panel {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 0 1rem;
+        }
+
+        .nav-container {
+          padding: 0 1rem;
+        }
+
+        .hero-content {
+          padding: 0 1rem;
+        }
+
+        .hero-text h1 {
+          font-size: 2rem;
+        }
+
+        .hero-text p {
+          font-size: 1.1rem;
+        }
+
+        .section-title {
+          font-size: 1.5rem;
+        }
+      }
+
+      /* Accessibility */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Focus styles for keyboard navigation */
+      a:focus,
+      button:focus,
+      input:focus,
+      textarea:focus {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+      }
+
+      /* Loading states */
+      .loading {
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .success-message {
+        background-color: #d1fae5;
+        color: #065f46;
+        padding: 1rem;
+        border-radius: var(--radius);
+        margin-bottom: 1rem;
+        border: 1px solid #a7f3d0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header class="header" data-component="header">
+      <nav class="nav-container" aria-label="Navigasi utama">
+        <a href="#" class="logo">John Doe</a>
+
+        <button
+          class="hamburger"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="nav-menu" role="menubar">
+          <li role="none">
+            <a href="#home" class="nav-link" role="menuitem">Beranda</a>
+          </li>
+          <li role="none">
+            <a href="#about" class="nav-link" role="menuitem">Tentang</a>
+          </li>
+          <li role="none">
+            <a href="#experience" class="nav-link" role="menuitem"
+              >Pengalaman</a
+            >
+          </li>
+          <li role="none">
+            <a href="#education" class="nav-link" role="menuitem">Pendidikan</a>
+          </li>
+          <li role="none">
+            <a href="#projects" class="nav-link" role="menuitem">Proyek</a>
+          </li>
+          <li role="none">
+            <a href="#contact" class="nav-link" role="menuitem">Kontak</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section id="home" class="hero" data-component="hero">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>
+              Halo, Saya
+              <span style="color: var(--primary-color)">John Doe</span>
+            </h1>
+            <p>
+              Full Stack Developer dengan 5+ tahun pengalaman dalam membangun
+              aplikasi web modern dan scalable.
+            </p>
+            <div class="hero-buttons">
+              <a href="#contact" class="btn">Hubungi Saya</a>
+              <a href="#projects" class="btn btn-outline">Lihat Proyek Saya</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23e5e7eb'/%3E%3Ccircle cx='200' cy='150' r='80' fill='%239ca3af'/%3E%3Crect x='120' y='250' width='160' height='120' fill='%239ca3af'/%3E%3C/svg%3E"
+              alt="Foto profil John Doe"
+              class="profile-img"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="about" data-component="about">
+        <div class="container">
+          <h2 class="section-title">Tentang Saya</h2>
+          <div class="about-content">
+            <div class="about-text">
+              <p>
+                Saya adalah Full Stack Developer yang berdedikasi dengan passion
+                untuk menciptakan solusi digital yang inovatif. Saya memiliki
+                pengalaman luas dalam pengembangan web modern dan telah
+                berkontribusi pada berbagai proyek yang sukses.
+              </p>
+              <p>
+                Saya percaya pada pendekatan kolaboratif dan selalu berusaha
+                untuk memberikan solusi inovatif yang memenuhi kebutuhan klien
+                dan pengguna akhir dengan kode yang bersih dan maintainable.
+              </p>
+
+              <div class="skills-list">
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">TypeScript</span>
+                <span class="skill-tag">React</span>
+                <span class="skill-tag">Node.js</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">PostgreSQL</span>
+                <span class="skill-tag">AWS</span>
+                <span class="skill-tag">Docker</span>
+              </div>
+            </div>
+            <div class="about-image">
+              <img
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='400' viewBox='0 0 500 400'%3E%3Crect width='500' height='400' fill='%23f3f4f6'/%3E%3Crect x='50' y='50' width='400' height='300' fill='%23d1d5db'/%3E%3C/svg%3E"
+                alt="Ilustrasi tentang pekerjaan John Doe"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section id="experience" class="experience" data-component="experience">
+        <div class="container">
+          <h2 class="section-title">Pengalaman Kerja</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <div class="timeline-date">2022 - Sekarang</div>
+                <h3 class="timeline-title">Senior Full Stack Developer</h3>
+                <p class="timeline-company">Tech Solutions Inc.</p>
+                <p>
+                  Memimpin pengembangan aplikasi web enterprise, mengoptimalkan
+                  performa sistem, dan mentoring junior developers. Meningkatkan
+                  kecepatan aplikasi sebesar 40%.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <div class="timeline-date">2020 - 2022</div>
+                <h3 class="timeline-title">Full Stack Developer</h3>
+                <p class="timeline-company">Digital Creative Agency</p>
+                <p>
+                  Mengembangkan aplikasi web untuk klien berbagai industri.
+                  Berhasil menyelesaikan 15+ proyek dengan rating kepuasan klien
+                  95%.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <div class="timeline-date">2018 - 2020</div>
+                <h3 class="timeline-title">Junior Web Developer</h3>
+                <p class="timeline-company">Startup XYZ</p>
+                <p>
+                  Mendukung tim dalam pengembangan fitur baru dan maintenance
+                  aplikasi. Berkontribusi pada peningkatan UX yang meningkatkan
+                  engagement user sebesar 25%.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Education Section -->
+      <section id="education" class="education" data-component="education">
+        <div class="container">
+          <h2 class="section-title">Pendidikan</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <div class="timeline-date">2014 - 2018</div>
+                <h3 class="timeline-title">Sarjana Teknik Informatika</h3>
+                <p class="timeline-company">Universitas Indonesia</p>
+                <p>
+                  IPK: 3.75/4.00. Fokus pada Software Engineering dan Web
+                  Development. Aktif dalam organisasi Himpunan Mahasiswa
+                  Informatika.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-content">
+                <div class="timeline-date">2011 - 2014</div>
+                <h3 class="timeline-title">SMA IPA</h3>
+                <p class="timeline-company">SMA Negeri 1 Jakarta</p>
+                <p>
+                  Nilai UN: 85.5. Juara 1 Lomba Programming Tingkat Nasional.
+                  Anggota OSIS bidang Teknologi Informasi.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="projects" data-component="projects">
+        <div class="container">
+          <h2 class="section-title">Proyek Unggulan</h2>
+          <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card">
+              <img
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23e5e7eb'/%3E%3Crect x='50' y='50' width='300' height='100' fill='%239ca3af'/%3E%3C/svg%3E"
+                alt="Screenshot proyek E-commerce Platform"
+                class="project-image"
+                loading="lazy"
+              />
+              <div class="project-content">
+                <h3 class="project-title">E-commerce Platform</h3>
+                <p class="project-description">
+                  Platform e-commerce lengkap dengan sistem pembayaran,
+                  manajemen inventaris, dan dashboard analitik.
+                </p>
+                <div class="project-links">
+                  <a href="#" class="project-link">Demo</a>
+                  <a href="#" class="project-link">Kode Sumber</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+              <img
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23e5e7eb'/%3E%3Ccircle cx='200' cy='100' r='60' fill='%239ca3af'/%3E%3C/svg%3E"
+                alt="Screenshot proyek Aplikasi Manajemen Tugas"
+                class="project-image"
+                loading="lazy"
+              />
+              <div class="project-content">
+                <h3 class="project-title">Aplikasi Manajemen Tugas</h3>
+                <p class="project-description">
+                  Aplikasi produktivitas dengan fitur kolaborasi tim, pelacakan
+                  waktu, dan integrasi kalender.
+                </p>
+                <div class="project-links">
+                  <a href="#" class="project-link">Demo</a>
+                  <a href="#" class="project-link">Kode Sumber</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+              <img
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23e5e7eb'/%3E%3Crect x='100' y='75' width='200' height='50' fill='%239ca3af'/%3E%3C/svg%3E"
+                alt="Screenshot proyek Sistem Analitik Data"
+                class="project-image"
+                loading="lazy"
+              />
+              <div class="project-content">
+                <h3 class="project-title">Sistem Analitik Data</h3>
+                <p class="project-description">
+                  Dashboard analitik real-time dengan visualisasi data
+                  interaktif dan pelaporan otomatis.
+                </p>
+                <div class="project-links">
+                  <a href="#" class="project-link">Demo</a>
+                  <a href="#" class="project-link">Kode Sumber</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="github-section">
+            <a
+              href="https://github.com/johndoe"
+              class="btn btn-outline"
+              target="_blank"
+              rel="noopener"
+            >
+              Lihat Semua Proyek di GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="contact" data-component="contact">
+        <div class="container">
+          <h2 class="section-title">Hubungi Saya</h2>
+          <div class="contact-content">
+            <div class="contact-info">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                    ></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Email</h3>
+                  <p>john.doe@example.com</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                    ></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Telepon</h3>
+                  <p>+62 812 3456 7890</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                    ></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Lokasi</h3>
+                  <p>Jakarta, Indonesia</p>
+                </div>
+              </div>
+            </div>
+
+            <form class="contact-form" id="contact-form">
+              <div id="form-messages"></div>
+              <div class="form-group">
+                <label for="name" class="form-label">Nama Lengkap</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="form-input"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email" class="form-label">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-input"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="subject" class="form-label">Subjek</label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  class="form-input"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="message" class="form-label">Pesan</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  class="form-textarea"
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="btn">Kirim Pesan</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-grid">
+          <div class="footer-info">
+            <h3>John Doe</h3>
+            <p>
+              Full Stack Developer dengan passion untuk menciptakan solusi
+              digital yang inovatif dan impactful.
+            </p>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="LinkedIn">LinkedIn</a>
+              <a
+                href="https://github.com/johndoe"
+                class="social-link"
+                aria-label="GitHub"
+                target="_blank"
+                rel="noopener"
+                >GitHub</a
+              >
+              <a href="#" class="social-link" aria-label="Twitter">Twitter</a>
+              <a href="#" class="social-link" aria-label="Instagram"
+                >Instagram</a
+              >
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Tautan Cepat</h4>
+            <ul>
+              <li><a href="#home">Beranda</a></li>
+              <li><a href="#about">Tentang</a></li>
+              <li><a href="#experience">Pengalaman</a></li>
+              <li><a href="#projects">Proyek</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Kontak</h4>
+            <ul>
+              <li><a href="#contact">Hubungi Saya</a></li>
+              <li><a href="mailto:john.doe@example.com">Email</a></li>
+              <li><a href="tel:+6281234567890">Telepon</a></li>
+              <li><a href="#contact">Form Kontak</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>&copy; 2024 John Doe. Semua hak dilindungi.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Debug Panel (Default Hidden) -->
+    <div class="debug-panel" data-component="debug">
+      <div class="debug-header">
+        <span class="debug-title">Debug Panel</span>
+        <button class="debug-close" aria-label="Tutup panel debug">×</button>
+      </div>
+      <div class="debug-content" id="debug-content">
+        <!-- Debug logs will be inserted here -->
+      </div>
+    </div>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- JavaScript -->
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
